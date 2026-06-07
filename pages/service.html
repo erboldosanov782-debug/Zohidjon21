@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A1 Fast Moving - California Movers</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      /* ===== LOADER CSS ===== */
+      .loader-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s ease;
+      }
+
+      .loader-container.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .loader {
+        --duration: 3s;
+        --primary: rgb(0, 90, 53);
+        --primary-light: #001b18;
+        --primary-rgba: rgba(96, 125, 211, 0);
+        width: 200px;
+        height: 320px;
+        position: relative;
+        transform-style: preserve-3d;
+      }
+
+      @media (max-width: 480px) {
+        .loader {
+          zoom: 0.44;
+        }
+      }
+
+      .loader:before,
+      .loader:after {
+        --r: 20.5deg;
+        content: "";
+        width: 320px;
+        height: 140px;
+        position: absolute;
+        right: 32%;
+        bottom: -11px;
+        background: #e8e8e8;
+        transform: translateZ(200px) rotate(var(--r));
+        animation: mask var(--duration) linear forwards infinite;
+      }
+
+      .loader:after {
+        --r: -20.5deg;
+        right: auto;
+        left: 32%;
+      }
+
+      .loader .ground {
+        position: absolute;
+        left: -50px;
+        bottom: -120px;
+        transform-style: preserve-3d;
+        transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+      }
+
+      .loader .ground div {
+        transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px)
+          translateZ(100px) scale(0);
+        width: 200px;
+        height: 200px;
+        background: var(--primary);
+        background: linear-gradient(
+          45deg,
+          var(--primary) 0%,
+          var(--primary) 50%,
+          var(--primary-light) 50%,
+          var(--primary-light) 100%
+        );
+        transform-style: preserve-3d;
+        animation: ground var(--duration) linear forwards infinite;
+      }
+
+      .loader .ground div:before,
+      .loader .ground div:after {
+        --rx: 90deg;
+        --ry: 0deg;
+        --x: 44px;
+        --y: 162px;
+        --z: -50px;
+        content: "";
+        width: 156px;
+        height: 300px;
+        opacity: 0;
+        background: linear-gradient(var(--primary), var(--primary-rgba));
+        position: absolute;
+        transform: rotateX(var(--rx)) rotateY(var(--ry))
+          translate(var(--x), var(--y)) translateZ(var(--z));
+        animation: ground-shine var(--duration) linear forwards infinite;
+      }
+
+      .loader .ground div:after {
+        --rx: 90deg;
+        --ry: 90deg;
+        --x: 0;
+        --y: 177px;
+        --z: 150px;
+      }
+
+      .loader .box {
+        --x: 0;
+        --y: 0;
+        position: absolute;
+        animation: var(--duration) linear forwards infinite;
+        transform: translate(var(--x), var(--y));
+      }
+
+      .loader .box div {
+        background-color: var(--primary);
+        width: 48px;
+        height: 48px;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: var(--duration) ease forwards infinite;
+        transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+      }
+
+      .loader .box div:before,
+      .loader .box div:after {
+        --rx: 90deg;
+        --ry: 0deg;
+        --z: 24px;
+        --y: -24px;
+        --x: 0;
+        content: "";
+        position: absolute;
+        background-color: inherit;
+        width: inherit;
+        height: inherit;
+        transform: rotateX(var(--rx)) rotateY(var(--ry))
+          translate(var(--x), var(--y)) translateZ(var(--z));
+        filter: brightness(var(--b, 1.2));
+      }
+
+      .loader .box div:after {
+        --rx: 0deg;
+        --ry: 90deg;
+        --x: 24px;
+        --y: 0;
+        --b: 1.4;
+      }
+
+      .loader .box.box0 {
+        --x: -220px;
+        --y: -120px;
+        left: 58px;
+        top: 108px;
+      }
+      .loader .box.box1 {
+        --x: -260px;
+        --y: 120px;
+        left: 25px;
+        top: 120px;
+      }
+      .loader .box.box2 {
+        --x: 120px;
+        --y: -190px;
+        left: 58px;
+        top: 64px;
+      }
+      .loader .box.box3 {
+        --x: 280px;
+        --y: -40px;
+        left: 91px;
+        top: 120px;
+      }
+      .loader .box.box4 {
+        --x: 60px;
+        --y: 200px;
+        left: 58px;
+        top: 132px;
+      }
+      .loader .box.box5 {
+        --x: -220px;
+        --y: -120px;
+        left: 25px;
+        top: 76px;
+      }
+      .loader .box.box6 {
+        --x: -260px;
+        --y: 120px;
+        left: 91px;
+        top: 76px;
+      }
+      .loader .box.box7 {
+        --x: -240px;
+        --y: 200px;
+        left: 58px;
+        top: 87px;
+      }
+
+      .loader .box0 {
+        animation-name: box-move0;
+      }
+      .loader .box0 div {
+        animation-name: box-scale0;
+      }
+      .loader .box1 {
+        animation-name: box-move1;
+      }
+      .loader .box1 div {
+        animation-name: box-scale1;
+      }
+      .loader .box2 {
+        animation-name: box-move2;
+      }
+      .loader .box2 div {
+        animation-name: box-scale2;
+      }
+      .loader .box3 {
+        animation-name: box-move3;
+      }
+      .loader .box3 div {
+        animation-name: box-scale3;
+      }
+      .loader .box4 {
+        animation-name: box-move4;
+      }
+      .loader .box4 div {
+        animation-name: box-scale4;
+      }
+      .loader .box5 {
+        animation-name: box-move5;
+      }
+      .loader .box5 div {
+        animation-name: box-scale5;
+      }
+      .loader .box6 {
+        animation-name: box-move6;
+      }
+      .loader .box6 div {
+        animation-name: box-scale6;
+      }
+      .loader .box7 {
+        animation-name: box-move7;
+      }
+      .loader .box7 div {
+        animation-name: box-scale7;
+      }
+
+      @keyframes box-move0 {
+        12% {
+          transform: translate(var(--x), var(--y));
+        }
+        25%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale0 {
+        6% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        14%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes box-move1 {
+        16% {
+          transform: translate(var(--x), var(--y));
+        }
+        29%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale1 {
+        10% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        18%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes box-move2 {
+        20% {
+          transform: translate(var(--x), var(--y));
+        }
+        33%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale2 {
+        14% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        22%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes box-move3 {
+        24% {
+          transform: translate(var(--x), var(--y));
+        }
+        37%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale3 {
+        18% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        26%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes box-move4 {
+        28% {
+          transform: translate(var(--x), var(--y));
+        }
+        41%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale4 {
+        22% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        30%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes box-move5 {
+        32% {
+          transform: translate(var(--x), var(--y));
+        }
+        45%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale5 {
+        26% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        34%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes box-move6 {
+        36% {
+          transform: translate(var(--x), var(--y));
+        }
+        49%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale6 {
+        30% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        38%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes box-move7 {
+        40% {
+          transform: translate(var(--x), var(--y));
+        }
+        53%,
+        52% {
+          transform: translate(0, 0);
+        }
+        80% {
+          transform: translate(0, -32px);
+        }
+        90%,
+        100% {
+          transform: translate(0, 188px);
+        }
+      }
+
+      @keyframes box-scale7 {
+        34% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+        }
+        42%,
+        100% {
+          transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+        }
+      }
+
+      @keyframes ground {
+        0%,
+        65% {
+          transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px)
+            translateZ(100px) scale(0);
+        }
+        75%,
+        90% {
+          transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px)
+            translateZ(100px) scale(1);
+        }
+        100% {
+          transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px)
+            translateZ(100px) scale(0);
+        }
+      }
+
+      @keyframes ground-shine {
+        0%,
+        70% {
+          opacity: 0;
+        }
+        75%,
+        87% {
+          opacity: 0.2;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes mask {
+        0%,
+        65% {
+          opacity: 0;
+        }
+        66%,
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* Sahifa kontenti */
+      .page-content {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .page-content.visible {
+        opacity: 1;
+      }
+    </style>
+    <base target="_blank" />
+  </head>
+  <body class="bg-gray-50 text-gray-800 antialiased font-sans">
+    <!-- ===== LOADER ===== -->
+    <div class="loader-container" id="loader">
+      <div class="loader">
+        <div class="box box0"><div></div></div>
+        <div class="box box1"><div></div></div>
+        <div class="box box2"><div></div></div>
+        <div class="box box3"><div></div></div>
+        <div class="box box4"><div></div></div>
+        <div class="box box5"><div></div></div>
+        <div class="box box6"><div></div></div>
+        <div class="box box7"><div></div></div>
+        <div class="ground"><div></div></div>
+      </div>
+    </div>
+
+    <!-- ===== ASOSIY KONTENT ===== -->
+    <div class="page-content" id="pageContent">
+      <header
+        class="py-4 bg-green-600 shadow-lg sticky top-0 z-50 transition-all duration-300"
+      >
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-8">
+            <a href="./home.html" class="flex items-center gap-2 group">
+              <svg
+                class="w-7 h-7 text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                ></path>
+              </svg>
+              <span
+                class="text-white text-xl font-extrabold tracking-wide group-hover:text-green-100 transition-colors"
+                >A1 Fast Moving</span
+              >
+            </a>
+            <ul
+              class="hidden md:flex items-center gap-6 text-white font-semibold"
+            >
+              <li>
+                <a
+                  href="./home.html"
+                  class="border-b-2 border-transparent hover:border-white py-1 transition-all duration-200"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="./location.html"
+                  class="border-b-2 border-transparent hover:border-white py-1 transition-all duration-200"
+                  >Location</a
+                >
+              </li>
+              <li>
+                <a
+                  href="./service.html"
+                  class="border-b-2 border-transparent hover:border-white py-1 transition-all duration-200"
+                  >Service</a
+                >
+              </li>
+              <li>
+                <a
+                  href="./Tips & Tricks.html"
+                  class="border-b-2 border-transparent hover:border-white py-1 transition-all duration-200"
+                  >Tips & Tricks</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="hidden md:flex items-center gap-5 text-white font-medium">
+            <a href="#" class="hover:text-green-200 transition-colors"
+              >+ Add a company</a
+            >
+            <button
+              data-modal-target="quote-modal"
+              data-modal-toggle="quote-modal"
+              class="bg-white text-green-600 px-5 py-2.5 rounded-xl font-bold hover:bg-green-50 active:scale-95 shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer"
+            >
+              Get Quote
+            </button>
+          </div>
+
+          <button
+            data-collapse-toggle="mobile-menu"
+            type="button"
+            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-white rounded-xl md:hidden hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-white transition-colors"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+          >
+            <span class="sr-only">Open main menu</span>
+            <svg
+              class="w-6 h-6"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 17 14"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M1 1h15M1 7h15M1 13h15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="hidden w-full md:hidden bg-green-700 px-4 py-4 transition-all duration-300"
+          id="mobile-menu"
+        >
+          <ul class="flex flex-col gap-3 text-white font-medium">
+            <li>
+              <a
+                href="./home.html"
+                class="block py-2 px-3 rounded-lg hover:bg-green-600 transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="./location.html"
+                class="block py-2 px-3 rounded-lg hover:bg-green-600 transition-colors"
+                >Location</a
+              >
+            </li>
+            <li>
+              <a
+                href="./service.html"
+                class="block py-2 px-3 rounded-lg hover:bg-green-600 transition-colors"
+                >Service</a
+              >
+            </li>
+            <li>
+              <a
+                href="./Tips & Tricks.html"
+                class="block py-2 px-3 rounded-lg hover:bg-green-600 transition-colors"
+                >Tips & Tricks</a
+              >
+            </li>
+            <li class="border-t border-green-600 my-1"></li>
+            <li>
+              <a
+                href="#"
+                class="block py-2 px-3 rounded-lg hover:bg-green-600 transition-colors"
+                >+ Add a company</a
+              >
+            </li>
+            <li>
+              <button
+                data-modal-target="quote-modal"
+                data-modal-toggle="quote-modal"
+                class="w-full text-center bg-white text-green-700 py-2.5 rounded-xl font-bold hover:bg-green-50 transition-all block"
+              >
+                Get Quote
+              </button>
+            </li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+        <section
+          class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all hover:shadow-md"
+        >
+          <div
+            class="flex flex-col gap-4 border-b border-gray-100 p-6 md:flex-row md:items-center md:justify-between bg-gray-50/50"
+          >
+            <div>
+              <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">
+                California Movers USA
+              </h1>
+              <div
+                class="mt-3 flex flex-wrap items-center gap-3 text-sm font-medium text-gray-500"
+              >
+                <span
+                  class="rounded bg-rose-500 px-2.5 py-1 text-xs font-bold text-white uppercase tracking-wider animate-pulse"
+                  >Popular</span
+                >
+                <span
+                  class="hover:text-emerald-600 cursor-pointer transition-colors"
+                  >8 reviews</span
+                >
+                <span
+                  class="text-amber-500 flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-full font-bold"
+                  >&#9733;&#9733;&#9733;&#9733;&#9733;
+                  <span class="text-gray-700 text-xs ml-1">5.0</span></span
+                >
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="./location.html"
+                class="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
+                >Los Angeles, USA</a
+              >
+              <a
+                href="tel:15109747588"
+                class="inline-flex items-center justify-center rounded-xl border border-emerald-500 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-600 hover:text-white transition-all shadow-sm"
+                >1-510-974-7588</a
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-6 md:p-8">
+            <div class="space-y-4 text-gray-600 leading-relaxed text-base">
+              <h2 class="text-xl font-bold text-gray-900 mb-2">
+                About California Movers USA
+              </h2>
+              <p>
+                California Movers USA is a leading moving company throughout the
+                state in San Francisco, Los Angeles, San Diego, Sacramento, San
+                Jose, Santa Clara, and other parts of the state.
+              </p>
+              <p>
+                They can move piano, furniture, appliances, china, glassware,
+                electrical gadgets, and high-value items with professional
+                service.
+              </p>
+              <p class="font-medium text-gray-800">
+                California Movers USA is fully licensed and insured with trained
+                staff and flexible moving solutions for homes and offices.
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center bg-gradient-to-br from-gray-50 to-slate-100 p-8 rounded-2xl border border-dashed border-gray-200 group"
+            >
+              <div class="text-center">
+                <img
+                  src="./efece300bd37a77af9232f17f9e79267c4ca4bcd (2).png"
+                  alt="California Movers Logo"
+                  class="mx-auto mb-4 w-40 h-auto object-contain transition-transform group-hover:scale-105 duration-300"
+                />
+                <h3 class="text-xl font-extrabold text-blue-900 tracking-wide">
+                  CALIFORNIA MOVERS
+                </h3>
+                <p class="mt-2 text-sm font-medium text-gray-500">
+                  Fast efficient movers &#8212; Full value insurance
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">
+              Latest Reviews
+            </h2>
+            <a
+              href="./reviews.html"
+              class="text-emerald-600 font-bold text-sm hover:text-emerald-700 hover:underline transition-all"
+              >See all reviews &rarr;</a
+            >
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center gap-4 mb-4">
+                  <img
+                    src="../f875b0531eb8a082b00f8eb2809e5b6199d1f4e2.png"
+                    alt="Kevin Duncan"
+                    class="w-14 h-14 rounded-xl object-cover ring-2 ring-gray-100 group-hover:ring-emerald-200 transition-all"
+                  />
+                  <div>
+                    <h3 class="font-bold text-gray-900 text-lg">
+                      Kevin Duncan
+                    </h3>
+                    <a
+                      href="./california-movers.html"
+                      class="text-emerald-600 text-sm font-medium hover:underline"
+                      >California Movers USA</a
+                    >
+                    <p class="text-amber-500 text-sm mt-0.5">
+                      &#9733;&#9733;&#9733;&#9733;&#9733;
+                      <span class="font-bold text-gray-600 text-xs">5.0</span>
+                    </p>
+                  </div>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                  "Andrew did a fantastic job with our move. Went above and
+                  beyond in helping us assemble our furniture and helping place
+                  everything in the desired rooms. He even made sure to say
+                  hello to our dog. Will be letting our friends of the great
+                  service and recommending!!!"
+                </p>
+              </div>
+              <p class="text-gray-400 text-xs font-medium mt-6">15.05.2022</p>
+            </div>
+            <div
+              class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center gap-4 mb-4">
+                  <img
+                    src="../c1c3fa136d810f12f0ea43d762443640fdf699da.png"
+                    alt="Robert L."
+                    class="w-14 h-14 rounded-xl object-cover ring-2 ring-gray-100 group-hover:ring-emerald-200 transition-all"
+                  />
+                  <div>
+                    <h3 class="font-bold text-gray-900 text-lg">Robert L.</h3>
+                    <a
+                      href="./davidson-movers.html"
+                      class="text-emerald-600 text-sm font-medium hover:underline"
+                      >Davidson Movers</a
+                    >
+                    <p class="text-amber-500 text-sm mt-0.5">
+                      &#9733;&#9733;&#9733;&#9733;&#9733;
+                    </p>
+                  </div>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                  "Chris is awesome! Took great care to protect my new purchase
+                  during transportation, stuck to the original quote, and made
+                  quick work of the job. Highly recommended!"
+                </p>
+              </div>
+              <p class="text-gray-400 text-xs font-medium mt-6">15.05.2022</p>
+            </div>
+            <div
+              class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center gap-4 mb-4">
+                  <img
+                    src="../f875b0531eb8a082b00f8eb2809e5b6199d1f4e2.png"
+                    alt="Jacobe Jackson"
+                    class="w-14 h-14 rounded-xl object-cover ring-2 ring-gray-100 group-hover:ring-emerald-200 transition-all"
+                  />
+                  <div>
+                    <h3 class="font-bold text-gray-900 text-lg">
+                      Jacobe Jackson
+                    </h3>
+                    <a
+                      href="./route66-moving.html"
+                      class="text-emerald-600 text-sm font-medium hover:underline"
+                      >Route 66 Moving</a
+                    >
+                    <p class="text-amber-500 text-sm mt-0.5">
+                      &#9733;&#9733;&#9733;&#9733;&#9733;
+                    </p>
+                  </div>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                  "I was in the market for a mover but had a really bad
+                  experience previously. A friend recommended Route 66 moving
+                  and I am so happy that they did. This was literally the
+                  opposite of what I was expecting: fast, easy, and completely
+                  hassle-free."
+                </p>
+              </div>
+              <p class="text-gray-400 text-xs font-medium mt-6">15.05.2022</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bg-gray-100 border-t border-gray-200 py-16 px-4 mt-20">
+        <div
+          class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
+        >
+          <div class="space-y-6">
+            <h2 class="text-2xl font-black text-emerald-600 tracking-tight">
+              A1 FAST MOVING
+            </h2>
+            <div
+              class="flex flex-wrap gap-x-6 gap-y-3 text-gray-600 font-semibold text-sm"
+            >
+              <a
+                href="./home.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Home</a
+              >
+              <a
+                href="./location.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Location</a
+              >
+              <a
+                href="./service.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Services</a
+              >
+              <a
+                href="./Tips & Tricks.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Tips & Tricks</a
+              >
+              <a
+                href="./add-company.html"
+                class="text-emerald-600 hover:text-emerald-700 transition-colors font-bold"
+                >+ Add a Company</a
+              >
+              <a
+                href="./get-quote.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Get quote</a
+              >
+            </div>
+            <p class="text-gray-400 text-xs leading-relaxed font-medium">
+              2005-2026 &#169; A1 Fast Moving - Top Rated<br />California Moving
+              Companies
+            </p>
+          </div>
+          <div>
+            <h3
+              class="font-extrabold text-sm text-gray-900 tracking-wider uppercase mb-6"
+            >
+              Moving Services
+            </h3>
+            <div
+              class="grid grid-cols-2 gap-x-4 gap-y-3.5 text-sm font-medium text-gray-500"
+            >
+              <a href="" class="hover:text-emerald-600 transition-colors"
+                >Local Movers</a
+              >
+              <a href="" class="hover:text-emerald-600 transition-colors"
+                >Piano Movers</a
+              >
+              <a
+                href=""
+                class="text-emerald-600 underline font-semibold hover:text-emerald-700 transition-colors"
+                >Long Distance</a
+              >
+              <a href="" class="hover:text-emerald-600 transition-colors"
+                >State to State</a
+              >
+              <a href="" class="hover:text-emerald-600 transition-colors"
+                >Movers</a
+              >
+              <a href="" class="hover:text-emerald-600 transition-colors"
+                >Movers</a
+              >
+              <a href="" class="hover:text-emerald-600 transition-colors"
+                >Office Movers</a
+              >
+              <a href="" class="hover:text-emerald-600 transition-colors"
+                >Storages</a
+              >
+            </div>
+          </div>
+          <div>
+            <h3
+              class="font-extrabold text-sm text-gray-900 tracking-wider uppercase mb-6"
+            >
+              Locations
+            </h3>
+            <div
+              class="grid grid-cols-2 gap-x-4 gap-y-3.5 text-sm font-medium text-gray-500"
+            >
+              <a
+                href="./san-francisco.html"
+                class="hover:text-emerald-600 transition-colors"
+                >San Francisco</a
+              >
+              <a
+                href="./los-angeles.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Los Angeles</a
+              >
+              <a
+                href="./oakland.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Oakland</a
+              >
+              <a
+                href="./ontario.html"
+                class="hover:text-emerald-600 transition-colors"
+                >Ontario</a
+              >
+              <a
+                href="./san-jose.html"
+                class="hover:text-emerald-600 transition-colors"
+                >San Jose</a
+              >
+              <a
+                href="./san-diego.html"
+                class="hover:text-emerald-600 transition-colors"
+                >San Diego</a
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <div
+        id="quote-modal"
+        tabindex="-1"
+        aria-hidden="true"
+        class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+      >
+        <div class="relative p-4 w-full max-w-md max-h-full">
+          <div
+            class="relative bg-white rounded-2xl shadow-xl border border-gray-100"
+          >
+            <div
+              class="flex items-center justify-between p-4 md:p-5 border-b border-gray-200 rounded-t"
+            >
+              <h3 class="text-xl font-bold text-gray-900">Get a Free Quote</h3>
+              <button
+                type="button"
+                class="end-2.5 text-gray-400 bg-transparent hover:bg-gray-100 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
+                data-modal-hide="quote-modal"
+              >
+                <svg
+                  class="w-3 h-3"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 14 14"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
+                  />
+                </svg>
+                <span class="sr-only">Close modal</span>
+              </button>
+            </div>
+            <div class="p-4 md:p-5">
+              <form class="space-y-4" action="#">
+                <div>
+                  <label
+                    for="full-name"
+                    class="block mb-1.5 text-sm font-semibold text-gray-900"
+                    >Full Name</label
+                  >
+                  <input
+                    type="text"
+                    name="full-name"
+                    id="full-name"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5"
+                    placeholder="John Doe"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    for="phone"
+                    class="block mb-1.5 text-sm font-semibold text-gray-900"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    name="phone"
+                    id="phone"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5"
+                    placeholder="+1 (555) 000-0000"
+                    required
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label
+                      for="moving-from"
+                      class="block mb-1.5 text-sm font-semibold text-gray-900"
+                      >Moving From</label
+                    >
+                    <input
+                      type="text"
+                      name="moving-from"
+                      id="moving-from"
+                      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5"
+                      placeholder="Zip or City"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="moving-to"
+                      class="block mb-1.5 text-sm font-semibold text-gray-900"
+                      >Moving To</label
+                    >
+                    <input
+                      type="text"
+                      name="moving-to"
+                      id="moving-to"
+                      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5"
+                      placeholder="Zip or City"
+                      required
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label
+                    for="move-date"
+                    class="block mb-1.5 text-sm font-semibold text-gray-900"
+                    >Moving Date</label
+                  >
+                  <input
+                    type="date"
+                    name="move-date"
+                    id="move-date"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5"
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full text-white bg-emerald-600 hover:bg-emerald-700 focus:ring-4 focus:outline-none focus:ring-emerald-300 font-bold rounded-xl text-sm px-5 py-3 text-center transition-colors shadow-md mt-2"
+                >
+                  Submit Request
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          document.getElementById("loader").classList.add("hidden");
+          document.getElementById("pageContent").classList.add("visible");
+        }, 3000);
+      });
+    </script>
+
+    <script src="./pages/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  </body>
+</html>
